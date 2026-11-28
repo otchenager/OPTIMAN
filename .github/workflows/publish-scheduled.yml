@@ -1,0 +1,35 @@
+# Ежедневная публикация отложенных статей блога.
+# Статьи с датой в будущем лежат в content/blog и не попадают на сайт.
+# Каждое утро (09:00 по Алматы) workflow пересобирает сайт; если пришла дата статьи —
+# коммитит собранные страницы, и Vercel автоматически деплоит их.
+name: Publish scheduled blog posts
+
+on:
+  schedule:
+    - cron: '0 4 * * *'   # 04:00 UTC = 09:00 Алматы (UTC+5)
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Build content
+        run: node scripts/build.mjs
+      - name: Commit if anything was published
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "optiman-publisher"
+            git config user.email "actions@users.noreply.github.com"
+            git add -A
+            git commit -m "Blog: publish scheduled posts ($(date -u +%F))"
+            git push
+          else
+            echo "Nothing to publish today."
+          fi

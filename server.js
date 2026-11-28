@@ -32,6 +32,7 @@ const MIME = {
     '.svg':  'image/svg+xml',
     '.woff2':'font/woff2',
     '.txt':  'text/plain; charset=utf-8',
+    '.xml':  'application/xml; charset=utf-8',
 };
 
 const server = http.createServer((req, res) => {
@@ -40,6 +41,12 @@ const server = http.createServer((req, res) => {
     if (urlPath === '/api/order') return orderHandler(req, res);
 
     if (urlPath === '/') urlPath = '/index.html';
+    // Как cleanUrls на Vercel: /sostav → sostav/index.html, /blog/x → blog/x.html
+    if (!path.extname(urlPath)) {
+        const clean = urlPath.replace(/\/$/, '');
+        if (fs.existsSync(path.join(ROOT, clean + '.html'))) urlPath = clean + '.html';
+        else if (fs.existsSync(path.join(ROOT, clean, 'index.html'))) urlPath = clean + '/index.html';
+    }
 
     const filePath = path.normalize(path.join(ROOT, urlPath));
     const rel = path.relative(ROOT, filePath);

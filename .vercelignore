@@ -10,3 +10,8 @@ CONTINUE_PROMPT.md
 dataoptiman.txt
 *.docx
 .env*
+# исходники контента и генератор — в деплой идут только собранные HTML
+content
+scripts
+.github
+CONTENT_GUIDE.md

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>Блог OPTIMAN</title>
+<link>https://www.optiman.kz/blog</link>
+<atom:link href="https://www.optiman.kz/blog/feed.xml" rel="self" type="application/rss+xml"/>
+<description>Статьи о растениях в составе OPTIMAN, о том, как читать этикетку БАД, и о режиме дня мужчины: сон, питание, нагрузка. Новые материалы каждые несколько дней.</description>
+<language>ru</language>
+<item><title>Что такое АУП на этикетке БАД и почему там 600%</title><link>https://www.optiman.kz/blog/chto-takoe-aup-na-etiketke-bad</link><guid>https://www.optiman.kz/blog/chto-takoe-aup-na-etiketke-bad</guid><pubDate>Sat, 28 Nov 2026 04:00:00 GMT</pubDate><description>АУП — адекватный уровень потребления. Простыми словами: что значат проценты на этикетке БАД, почему 600% — не ошибка и чем АУП отличается от верхнего допустимого уровня.</description></item>
+<item><title>Как выбрать БАД для мужчин: 7 вопросов к этикетке</title><link>https://www.optiman.kz/blog/kak-vybrat-bad-dlya-muzhchin</link><guid>https://www.optiman.kz/blog/kak-vybrat-bad-dlya-muzhchin</guid><pubDate>Sat, 28 Nov 2026 04:00:00 GMT</pubDate><description>Как выбрать БАД для мужчин в Казахстане: 7 пунктов, которые нужно проверить на этикетке — состав, дозировка, производитель, импортёр, противопоказания.</description></item>
+</channel>
+</rss>

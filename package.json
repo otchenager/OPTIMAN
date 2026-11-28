@@ -1,15 +1,19 @@
 {
   "name": "optiman-landing",
   "version": "1.0.0",
-  "description": "OPTIMAN Premium Landing Page — Sildex",
+  "description": "OPTIMAN — сайт optiman.kz",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "dev": "node server.js"
+    "dev": "node server.js",
+    "build": "node scripts/build.mjs",
+    "preview:drafts": "node scripts/build.mjs --drafts"
   },
   "engines": {
     "node": ">=18.0.0"
   },
-  "keywords": ["optiman", "sildex", "landing"],
+  "keywords": [
+    "optiman"
+  ],
   "license": "UNLICENSED"
 }

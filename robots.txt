@@ -1,0 +1,33 @@
+# OPTIMAN · https://www.optiman.kz
+User-agent: *
+Allow: /
+Disallow: /api/
+
+# ИИ-поисковики и ассистенты: разрешаем, чтобы ответы ChatGPT, Perplexity, Gemini, Claude, Алисы ссылались на сайт
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: YandexBot
+Allow: /
+Disallow: /api/
+Clean-param: utm_source&utm_medium&utm_campaign&utm_content&utm_term&fbclid&gclid&yclid
+
+Sitemap: https://www.optiman.kz/sitemap.xml

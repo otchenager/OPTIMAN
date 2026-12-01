@@ -54,7 +54,7 @@ const LANGS = {
       disclaimer: 'БАД. Не является лекарственным средством. Индивидуальные ощущения могут отличаться. Противопоказания: индивидуальная непереносимость компонентов, беременность, кормление грудью. Перед применением рекомендуется консультация врача.',
       about: 'Премиальный комплекс для мужчин из пяти растительных экстрактов. Одна капсула в день.',
       footSections: 'Разделы', footContacts: 'Контакты', footDocs: 'Документы', daily: 'Ежедневно', oferta: 'Публичная оферта', privacy: 'Политика конфиденциальности',
-      copy: 'ТОО «РЕСУРС РК» · г. Алматы', company: 'ТОО «РЕСУРС РК», БИН 250940021253',
+      copy: 'ТОО «РЕСУРС РК» · г. Алматы', company: 'ТОО «РЕСУРС РК», БИН 250940021253', sgr: 'СГР ЕАЭС',
       blogMeta: { title: 'Блог OPTIMAN — растения, состав БАД и мужской режим', h1: 'Блог OPTIMAN', eyebrow: 'SCRIPTA · БЛОГ', description: 'Статьи о растениях в составе OPTIMAN, о том, как читать этикетку БАД, и о режиме дня мужчины: сон, питание, нагрузка. Новые материалы каждые несколько дней.' },
       blogLead: 'Разбираем растения из формулы, правила выбора БАД и привычки, которые дают мужчине энергию на весь день. Без громких обещаний — только то, что можно проверить.',
     },
@@ -72,7 +72,7 @@ const LANGS = {
       disclaimer: 'ББҚ. Дәрілік зат болып табылмайды. Жеке сезімдер әртүрлі болуы мүмкін. Қарсы көрсетілімдер: компоненттерді жеке көтере алмау, жүктілік, емізу кезеңі. Қолданар алдында дәрігермен кеңесу ұсынылады.',
       about: 'Ер адамдарға арналған бес өсімдік сығындысынан тұратын премиум кешен. Күніне бір капсула.',
       footSections: 'Бөлімдер', footContacts: 'Байланыс', footDocs: 'Құжаттар', daily: 'Күн сайын', oferta: 'Жария оферта (орыс тілінде)', privacy: 'Құпиялылық саясаты (орыс тілінде)',
-      copy: '«РЕСУРС РК» ЖШС · Алматы қ.', company: '«РЕСУРС РК» ЖШС, БСН 250940021253',
+      copy: '«РЕСУРС РК» ЖШС · Алматы қ.', company: '«РЕСУРС РК» ЖШС, БСН 250940021253', sgr: 'ЕАЭО МТК', sgrNum: (s) => s.replace(' от ', ', '),
       blogMeta: { title: 'OPTIMAN блогы — өсімдіктер, ББҚ құрамы және ер адамның режимі', h1: 'OPTIMAN блогы', eyebrow: 'SCRIPTA · БЛОГ', description: 'OPTIMAN құрамындағы өсімдіктер, ББҚ затбелгісін қалай оқу керектігі және ер адамның күн тәртібі туралы мақалалар.' },
       blogLead: 'Формуладағы өсімдіктерді, ББҚ таңдау ережелерін және ер адамға күні бойы қуат беретін әдеттерді талдаймыз. Даңғаза уәделерсіз — тек тексеруге болатын фактілер.',
     },
@@ -304,7 +304,7 @@ ${meta.cta === false ? '' : `<aside class="cta">
     <div><img src="/public/brand/logo-horizontal.svg" alt="OPTIMAN" width="134" height="40" loading="lazy"><p>${S.about}</p></div>
     <div><p class="foot__h">${S.footSections}</p><ul>${navItems.map(([h, l]) => `<li><a href="${h}">${l}</a></li>`).join('')}</ul></div>
     <div><p class="foot__h">${S.footContacts}</p><ul><li><a href="tel:${CONFIG.phone}">${CONFIG.phoneDisplay}</a></li><li><a href="https://wa.me/${CONFIG.whatsapp}" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="mailto:${CONFIG.email}">${CONFIG.email}</a></li><li>${S.daily} ${CONFIG.hours}</li></ul></div>
-    <div><p class="foot__h">${S.footDocs}</p><ul><li><a href="/oferta">${S.oferta}</a></li><li><a href="/privacy">${S.privacy}</a></li><li>${S.company}</li></ul></div>
+    <div><p class="foot__h">${S.footDocs}</p><ul><li><a href="/oferta">${S.oferta}</a></li><li><a href="/privacy">${S.privacy}</a></li><li>${S.company}</li>${CONFIG.sgr ? `<li><a href="${CONFIG.sgrPdf}" target="_blank" rel="noopener">${S.sgr}: ${S.sgrNum ? S.sgrNum(CONFIG.sgr) : CONFIG.sgr}</a></li>` : ''}</ul></div>
   </div>
   <p class="foot__copy">© ${TODAY.slice(0, 4)} ${S.copy}</p>
 </footer>
@@ -415,8 +415,9 @@ const lastmod = (f) => {
   try { const d = execSync(`git log -1 --format=%cs -- "${f}"`, { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim(); if (d) return d; } catch {}
   return fs.statSync(path.join(ROOT, f)).mtime.toISOString().slice(0, 10);
 };
+const PACK_IMAGES = ['/public/img/pack-trio.webp', '/public/img/pack-single.webp', '/public/img/pack-duo.webp', '/public/img/pack-six.webp', '/public/og.jpg'];
 const urls = [
-  { loc: '/', lastmod: lastmod('index.html'), pr: '1.0' },
+  { loc: '/',lastmod: lastmod('index.html'), pr: '1.0' },
   { loc: '/kk', lastmod: lastmod('index.html'), pr: '0.9' },
   { loc: '/oferta', lastmod: lastmod('oferta.html'), pr: '0.2' },
   { loc: '/privacy', lastmod: lastmod('privacy.html'), pr: '0.2' },
@@ -425,8 +426,8 @@ const urls = [
   ...allPosts.map((p) => ({ loc: p.url, lastmod: p.meta.updated || p.meta.date, pr: '0.6' })),
 ];
 write(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map((u) => `  <url><loc>${SITE}${u.loc}</loc><lastmod>${u.lastmod}</lastmod><priority>${u.pr}</priority></url>`).join('\n')}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+${urls.map((u) => `  <url><loc>${SITE}${u.loc}</loc><lastmod>${u.lastmod}</lastmod><priority>${u.pr}</priority>${(u.loc === '/' || u.loc === '/kk') ? PACK_IMAGES.map((i) => `<image:image><image:loc>${SITE}${i}</image:loc></image:image>`).join('') : ''}</url>`).join('\n')}
 </urlset>
 `);
 
@@ -459,6 +460,8 @@ write(path.join(ROOT, 'llms.txt'), `# OPTIMAN
 - Противопоказания: индивидуальная непереносимость компонентов, беременность, кормление грудью; перед применением рекомендуется консультация врача.
 - Производитель: PHYTES BIOTEK SDN. BHD, Шах-Алам, Малайзия.
 - Импортёр в Казахстане: ТОО «РЕСУРС РК», БИН 250940021253, г. Алматы.
+- Свидетельство о государственной регистрации ЕАЭС (СГР): ${CONFIG.sgr}, срок действия не ограничен. Скан: ${SITE}${CONFIG.sgrPdf}
+- Купить: на сайте ${SITE}/ или на Kaspi.kz: ${CONFIG.marketplaces.kaspi} (там же отзывы покупателей).
 - Цены: ${tiers.map((t) => `${t.name} — ${t.packs} уп. (${t.days} дней) — ${money(t.price)}`).join('; ')}.
 - Доставка по всему Казахстану: Алматы — в день заказа или на следующий день, Астана и Шымкент — 1–2 рабочих дня, областные центры — 2–4, остальные населённые пункты — 3–7. Оплата Kaspi или при получении. Нейтральная упаковка.
 - Гарантия: возврат 100% стоимости первого заказа в течение 30 дней.

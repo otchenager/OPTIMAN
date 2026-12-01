@@ -7,7 +7,9 @@ window.CONFIG = {
   email: 'resurs.rk.kz@gmail.com',
   hours: '09:00–21:00',
   promoEnd: null,                     // напр. '2026-10-31T23:59:59+05:00'; null = без таймера
-  sgr: null,                          // номер СГР ЕАЭС, когда будет
+  sgr: 'AM.01.22.01.003.R.000139.06.26 от 15.06.2026', // СГР ЕАЭС, скан: /public/docs/sgr-optiman.pdf
+  sgrPdf: '/public/docs/sgr-optiman.pdf',
+  marketplaces: { kaspi: 'https://kaspi.kz/shop/p/phytes-biotek-sdn-bhd-optiman-kapsuly-10-sht-184675468/' },
   tiers: {
     start:   { name:'Старт',     packs:1, caps:10, days:10, price:18990, old:29900, freeShip:false, img:'pack-single' },
     legion:  { name:'Легион',    packs:3, caps:30, days:30, price:49990, old:79900, freeShip:true,  img:'pack-trio', featured:true },

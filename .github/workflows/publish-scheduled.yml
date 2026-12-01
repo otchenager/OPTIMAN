@@ -32,6 +32,12 @@ jobs:
             git add -A
             git commit -m "Blog: publish scheduled posts ($(date -u +%F))"
             git push
+            echo "PUBLISHED=1" >> "$GITHUB_ENV"
           else
             echo "Nothing to publish today."
           fi
+      - name: Ping IndexNow (Yandex, Bing)
+        if: env.PUBLISHED == '1'
+        run: |
+          sleep 120   # ждём, пока Vercel задеплоит коммит
+          node scripts/indexnow.mjs

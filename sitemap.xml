@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://www.optiman.kz/</loc><lastmod>2026-12-01</lastmod><priority>1.0</priority></url>
-  <url><loc>https://www.optiman.kz/kk</loc><lastmod>2026-12-01</lastmod><priority>0.9</priority></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url><loc>https://www.optiman.kz/</loc><lastmod>2026-12-01</lastmod><priority>1.0</priority><image:image><image:loc>https://www.optiman.kz/public/img/pack-trio.webp</image:loc></image:image><image:image><image:loc>https://www.optiman.kz/public/img/pack-single.webp</image:loc></image:image><image:image><image:loc>https://www.optiman.kz/public/img/pack-duo.webp</image:loc></image:image><image:image><image:loc>https://www.optiman.kz/public/img/pack-six.webp</image:loc></image:image><image:image><image:loc>https://www.optiman.kz/public/og.jpg</image:loc></image:image></url>
+  <url><loc>https://www.optiman.kz/kk</loc><lastmod>2026-12-01</lastmod><priority>0.9</priority><image:image><image:loc>https://www.optiman.kz/public/img/pack-trio.webp</image:loc></image:image><image:image><image:loc>https://www.optiman.kz/public/img/pack-single.webp</image:loc></image:image><image:image><image:loc>https://www.optiman.kz/public/img/pack-duo.webp</image:loc></image:image><image:image><image:loc>https://www.optiman.kz/public/img/pack-six.webp</image:loc></image:image><image:image><image:loc>https://www.optiman.kz/public/og.jpg</image:loc></image:image></url>
   <url><loc>https://www.optiman.kz/oferta</loc><lastmod>2026-11-28</lastmod><priority>0.2</priority></url>
   <url><loc>https://www.optiman.kz/privacy</loc><lastmod>2026-11-28</lastmod><priority>0.2</priority></url>
   <url><loc>https://www.optiman.kz/blog</loc><lastmod>2026-12-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://www.optiman.kz/kk/blog</loc><lastmod>2026-11-28</lastmod><priority>0.8</priority></url>
+  <url><loc>https://www.optiman.kz/kk/blog</loc><lastmod>2026-12-01</lastmod><priority>0.8</priority></url>
   <url><loc>https://www.optiman.kz/dostavka</loc><lastmod>2026-11-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://www.optiman.kz/o-kompanii</loc><lastmod>2026-11-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://www.optiman.kz/sostav/evrikoma</loc><lastmod>2026-11-28</lastmod><priority>0.7</priority></url>
@@ -23,8 +23,10 @@
   <url><loc>https://www.optiman.kz/kk/sostav/zhenshen</loc><lastmod>2026-11-28</lastmod><priority>0.7</priority></url>
   <url><loc>https://www.optiman.kz/kk/sostav</loc><lastmod>2026-11-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://www.optiman.kz/blog/bad-i-lekarstvo-v-chem-raznica</loc><lastmod>2026-12-01</lastmod><priority>0.6</priority></url>
+  <url><loc>https://www.optiman.kz/blog/kak-proverit-bad-po-sgr</loc><lastmod>2026-12-01</lastmod><priority>0.6</priority></url>
   <url><loc>https://www.optiman.kz/blog/chto-takoe-aup-na-etiketke-bad</loc><lastmod>2026-11-28</lastmod><priority>0.6</priority></url>
   <url><loc>https://www.optiman.kz/blog/kak-vybrat-bad-dlya-muzhchin</loc><lastmod>2026-11-28</lastmod><priority>0.6</priority></url>
+  <url><loc>https://www.optiman.kz/kk/blog/kak-proverit-bad-po-sgr</loc><lastmod>2026-12-01</lastmod><priority>0.6</priority></url>
   <url><loc>https://www.optiman.kz/kk/blog/chto-takoe-aup-na-etiketke-bad</loc><lastmod>2026-11-28</lastmod><priority>0.6</priority></url>
   <url><loc>https://www.optiman.kz/kk/blog/kak-vybrat-bad-dlya-muzhchin</loc><lastmod>2026-11-28</lastmod><priority>0.6</priority></url>
 </urlset>

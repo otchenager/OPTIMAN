@@ -15,5 +15,5 @@ content
 scripts
 .github
 CONTENT_GUIDE.md
-docs
-ozon-rich
+/docs
+/ozon-rich

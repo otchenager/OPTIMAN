@@ -17,6 +17,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # полная история: lastmod в sitemap берётся из git log, иначе даты прыгают каждый день
       - uses: actions/setup-node@v4
         with:
           node-version: '20'

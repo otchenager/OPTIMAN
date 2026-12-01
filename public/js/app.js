@@ -5,6 +5,9 @@
   d.documentElement.classList.add('js');
 
   var NBSP = ' ';
+  /* i18n: на /kk подключается i18n-kk.js (window.I18N); без словаря — исходные русские строки */
+  var L = window.I18N || {};
+  function T(s) { return L[s] != null ? L[s] : s; }
   function $(s, r) { return (r || d).querySelector(s); }
   function $$(s, r) { return Array.prototype.slice.call((r || d).querySelectorAll(s)); }
   function money(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, NBSP) + NBSP + '₸'; }
@@ -63,7 +66,7 @@
   function getUtm() { try { return JSON.parse(sessionStorage.getItem('op_utm') || '{}') || {}; } catch (e) { return {}; } }
   function getRef() { try { var r = sessionStorage.getItem('op_ref'); return r === null ? d.referrer : r; } catch (e) { return d.referrer; } }
 
-  window.OP = { money: money, esc: esc, waLink: waLink, track: track, getUtm: getUtm, getRef: getRef, ico: ico, picture: picture, IMG_SIZE: IMG_SIZE };
+  window.OP = { T: T, L: L, money: money, esc: esc, waLink: waLink, track: track, getUtm: getUtm, getRef: getRef, ico: ico, picture: picture, IMG_SIZE: IMG_SIZE };
 
   /* ——— привязка данных из CONFIG к разметке ——— */
   function bind() {
@@ -90,30 +93,30 @@
 
   /* ——— тарифы ——— */
   var COPY = {
-    start:   { latin: 'START', caption: 'Знакомство с формулой', btn: 'Выбрать «Старт»', alt: 'Одна упаковка OPTIMAN',
-               items: ['Доставка по тарифу', 'Гарантия 30 дней'] },
-    legion:  { latin: 'LEGIO', caption: 'Полный курс по инструкции', btn: 'Начать курс', alt: 'Три упаковки OPTIMAN и блистер с капсулами',
-               items: ['<b>Бесплатная доставка</b>', 'Гарантия 30 дней', 'Консультация куратора в WhatsApp'] },
-    emperor: { latin: 'IMPERATOR', caption: 'Два курса подряд', btn: 'Выбрать «Император»', alt: 'Шесть упаковок OPTIMAN',
-               items: ['<b>Бесплатная доставка</b>', 'Гарантия 30 дней', 'Личный куратор', 'Приоритетная отправка'] }
+    start:   { latin: 'START', caption: T('Знакомство с формулой'), btn: T('Выбрать «Старт»'), alt: T('Одна упаковка OPTIMAN'),
+               items: [T('Доставка по тарифу'), T('Гарантия 30 дней')] },
+    legion:  { latin: 'LEGIO', caption: T('Полный курс по инструкции'), btn: T('Начать курс'), alt: T('Три упаковки OPTIMAN и блистер с капсулами'),
+               items: ['<b>' + T('Бесплатная доставка') + '</b>', T('Гарантия 30 дней'), T('Консультация куратора в WhatsApp')] },
+    emperor: { latin: 'IMPERATOR', caption: T('Два курса подряд'), btn: T('Выбрать «Император»'), alt: T('Шесть упаковок OPTIMAN'),
+               items: ['<b>' + T('Бесплатная доставка') + '</b>', T('Гарантия 30 дней'), T('Личный куратор'), T('Приоритетная отправка')] }
   };
   window.OP.COPY = COPY;
   function renderTiers() {
     var box = $('#tiers'); if (!box) return;
     box.innerHTML = Object.keys(C.tiers).map(function (key) {
-      var t = C.tiers[key], c = COPY[key] || { latin: '', caption: '', btn: 'Выбрать', alt: t.name, items: [] }, s = IMG_SIZE[t.img] || [800, 600];
+      var t = C.tiers[key], c = COPY[key] || { latin: '', caption: '', btn: T('Выбрать'), alt: t.name, items: [] }, s = IMG_SIZE[t.img] || [800, 600];
       return '<article class="tier' + (t.featured ? ' tier--featured' : '') + ' reveal" data-tier="' + key + '">' +
-        (t.featured ? '<div class="tier__ribbon">ВЫБОР ЛЕГИОНА · ПОЛНЫЙ КУРС</div>' : '') +
+        (t.featured ? '<div class="tier__ribbon">' + T('ВЫБОР ЛЕГИОНА · ПОЛНЫЙ КУРС') + '</div>' : '') +
         '<div class="tier__media">' + picture(t.img, c.alt, s[0], s[1]) + '</div>' +
         '<div class="tier__body">' +
           '<p class="tier__name">' + c.latin + '</p>' +
           '<h3 class="tier__title">' + esc(t.name) + '</h3>' +
           '<p class="tier__caption">' + c.caption + '</p>' +
-          '<p class="tier__comp">' + t.packs + ' ' + plural(t.packs, 'упаковка', 'упаковки', 'упаковок') + ' · ' + t.caps + ' капсул · ' + t.days + ' дней</p>' +
+          '<p class="tier__comp">' + (L.comp ? L.comp(t) : t.packs + ' ' + plural(t.packs, 'упаковка', 'упаковки', 'упаковок') + ' · ' + t.caps + ' капсул · ' + t.days + ' дней') + '</p>' +
           '<div class="tier__prices">' +
-            '<s class="tier__old"><span class="sr-only">Старая цена: </span>' + money(t.old) + '</s>' +
-            '<span class="tier__price"><span class="sr-only">Цена: </span>' + money(t.price) + '</span>' +
-            '<p class="tier__day">' + perDay(t) + ' в день</p>' +
+            '<s class="tier__old"><span class="sr-only">' + T('Старая цена: ') + '</span>' + money(t.old) + '</s>' +
+            '<span class="tier__price"><span class="sr-only">' + T('Цена: ') + '</span>' + money(t.price) + '</span>' +
+            '<p class="tier__day">' + perDay(t) + T(' в день') + '</p>' +
           '</div>' +
           '<ul class="tier__list">' + c.items.map(function (i) { return '<li>' + ico('check') + '<span>' + i + '</span></li>'; }).join('') + '</ul>' +
           '<button type="button" class="btn ' + (t.featured ? 'btn--gold' : 'btn--ghost') + ' btn--block" data-order="' + key + '">' + c.btn + '</button>' +
@@ -135,9 +138,9 @@
     if (!list.length) { sec.hidden = true; $$('[data-nav="reviews"]').forEach(function (a) { a.hidden = true; }); return; }
     sec.hidden = false;
     box.innerHTML = list.map(function (r) {
-      var meta = [r.city, r.age ? r.age + ' лет' : ''].filter(Boolean).join(', ');
+      var meta = [r.city, r.age ? r.age + T(' лет') : ''].filter(Boolean).join(', ');
       return '<figure class="review reveal"><blockquote class="review__text">' + esc(r.text) + '</blockquote>' +
-        (r.screenshot ? '<img class="review__shot" src="' + esc(r.screenshot) + '" alt="Скриншот отзыва — ' + esc(r.name) + '" loading="lazy" decoding="async">' : '') +
+        (r.screenshot ? '<img class="review__shot" src="' + esc(r.screenshot) + '" alt="' + T('Скриншот отзыва — ') + esc(r.name) + '" loading="lazy" decoding="async">' : '') +
         '<figcaption class="review__who"><span class="review__ava" aria-hidden="true">' + esc(String(r.name).trim().charAt(0).toUpperCase()) + '</span>' +
         '<span><span class="review__name">' + esc(r.name) + '</span><br><span class="review__meta">' + esc(meta) + '</span></span></figcaption></figure>';
     }).join('');
@@ -151,7 +154,7 @@
     if (!burger || !menu) return;
     function set(open) {
       burger.setAttribute('aria-expanded', String(open));
-      burger.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+      burger.setAttribute('aria-label', open ? T('Закрыть меню') : T('Открыть меню'));
       menu.hidden = !open; d.body.style.overflow = open ? 'hidden' : '';
       if (open) h.classList.add('is-solid'); else onScroll();
     }

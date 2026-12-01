@@ -1,0 +1,7 @@
+# Сборка ищет фразы с переводом строки LF — храним LF и в рабочей копии на Windows
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.webp binary
+*.woff2 binary
+*.docx binary

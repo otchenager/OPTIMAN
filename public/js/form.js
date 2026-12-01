@@ -3,13 +3,14 @@
   'use strict';
   var C = window.CONFIG, OP = window.OP, d = document;
   var modal = d.getElementById('order-modal'); if (!modal || !OP) return;
+  var T = OP.T, L = OP.L;
   var panel = modal.querySelector('.modal__panel');
   var form = modal.querySelector('#order-form');
   var views = { form: modal.querySelector('[data-view="form"]'), success: modal.querySelector('[data-view="success"]'), error: modal.querySelector('[data-view="error"]') };
   var submitBtn = form.querySelector('[type="submit"]');
   var MIN_FILL_MS = 3000;
   var startedAt = 0, lastFocus = null, sending = false, closeTimer = null;
-  var PAY = { kaspi: 'Kaspi', cod: 'При получении' };
+  var PAY = { kaspi: 'Kaspi', cod: T('При получении') };
 
   /* ——— выбор набора ——— */
   var pick = form.querySelector('#tpick-list');
@@ -17,16 +18,16 @@
     var t = C.tiers[k];
     return '<label class="tp"><input type="radio" name="tier" value="' + k + '"' + (t.featured ? ' checked' : '') + '>' +
       '<img src="/public/img/' + t.img + '.webp" alt="" width="48" height="48" loading="lazy">' +
-      '<span class="tp__info"><span class="tp__name">' + OP.esc(t.name) + '</span><br><span class="tp__meta">' + t.packs + ' уп. · ' + t.days + ' дней</span></span>' +
-      '<span class="tp__price">' + OP.money(t.price) + '<small>' + (t.freeShip ? 'доставка бесплатно' : 'доставка по тарифу') + '</small></span></label>';
+      '<span class="tp__info"><span class="tp__name">' + OP.esc(t.name) + '</span><br><span class="tp__meta">' + t.packs + T(' уп. · ') + t.days + T(' дней') + '</span></span>' +
+      '<span class="tp__price">' + OP.money(t.price) + '<small>' + (t.freeShip ? T('доставка бесплатно') : T('доставка по тарифу')) + '</small></span></label>';
   }).join('');
 
   function tierKey() { var r = form.querySelector('input[name="tier"]:checked'); return r ? r.value : 'legion'; }
   function syncTier() {
     var t = C.tiers[tierKey()];
     form.querySelector('[data-sum]').textContent = OP.money(t.price);
-    form.querySelector('[data-ship]').textContent = t.freeShip ? 'Доставка бесплатно' : 'Доставка по тарифу';
-    submitBtn.textContent = 'Подтвердить заказ — ' + OP.money(t.price);
+    form.querySelector('[data-ship]').textContent = t.freeShip ? T('Доставка бесплатно') : T('Доставка по тарифу');
+    submitBtn.textContent = T('Подтвердить заказ — ') + OP.money(t.price);
     Array.prototype.forEach.call(pick.querySelectorAll('.tp'), function (l) { l.classList.toggle('is-checked', l.querySelector('input').checked); });
   }
   pick.addEventListener('change', function () { syncTier(); OP.track('select_tier', { tier: tierKey(), place: 'form' }); });
@@ -95,10 +96,10 @@
   }
   function validate(v) {
     var err = {};
-    if (v.name.length < 2 || v.name.length > 60) err.name = 'Укажите имя — от 2 до 60 символов';
-    if (!/^77\d{9}$/.test(v.phone)) err.phone = 'Введите номер полностью: +7 (7XX) XXX-XX-XX';
-    if (!v.city || v.city.length < 2) err.city = citySel.value === 'other' ? 'Напишите ваш город' : 'Выберите город';
-    if (!PAY[v.payment]) err.payment = 'Выберите способ оплаты';
+    if (v.name.length < 2 || v.name.length > 60) err.name = T('Укажите имя — от 2 до 60 символов');
+    if (!/^77\d{9}$/.test(v.phone)) err.phone = T('Введите номер полностью: +7 (7XX) XXX-XX-XX');
+    if (!v.city || v.city.length < 2) err.city = citySel.value === 'other' ? T('Напишите ваш город') : T('Выберите город');
+    if (!PAY[v.payment]) err.payment = T('Выберите способ оплаты');
     ['name', 'phone', 'city', 'payment'].forEach(function (k) { setErr(k, err[k]); });
     return err;
   }
@@ -116,6 +117,7 @@
   }
   function orderText(v, num) {
     var t = C.tiers[v.tier];
+    if (L.orderText) return L.orderText(v, num, t, OP.money, PAY);
     return (num ? 'Здравствуйте! Мой заказ ' + num + ': ' + t.name + ', ' + v.city
       : 'Здравствуйте! Хочу оформить заказ OPTIMAN: набор «' + t.name + '» (' + t.packs + ' уп., ' + OP.money(t.price) + ')' +
         (v.name ? '. Имя: ' + v.name : '') + (v.phone.length === 11 ? '. Телефон: +' + v.phone : '') +
@@ -149,7 +151,7 @@
       if (first) first.focus();
       return;
     }
-    sending = true; submitBtn.disabled = true; submitBtn.textContent = 'Отправляем…';
+    sending = true; submitBtn.disabled = true; submitBtn.textContent = T('Отправляем…');
     OP.track('submit_lead', { tier: v.tier, value: C.tiers[v.tier].price, currency: 'KZT' });
     var wait = Math.max(0, MIN_FILL_MS + 200 - (Date.now() - startedAt));
     setTimeout(function () {

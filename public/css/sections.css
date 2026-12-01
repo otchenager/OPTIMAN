@@ -193,3 +193,7 @@
 .review__meta{font-size:13px;color:var(--muted)}
 @media (min-width:768px){.reviews__grid{grid-template-columns:repeat(2,1fr)}}
 @media (min-width:1100px){.reviews__grid{grid-template-columns:repeat(3,1fr)}}
+/* переключатель языка RU / KK */
+.lang-switch{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:40px;padding:0 10px;border:1px solid var(--line);font:600 12px/1 var(--f-text);letter-spacing:.14em;color:var(--muted);transition:color .2s,border-color .2s}
+.lang-switch:hover{color:var(--gold-hi);border-color:var(--line-strong)}
+.mnav__contacts .lang-switch{align-self:flex-start;margin-bottom:6px}
